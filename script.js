@@ -15,7 +15,7 @@ const CONFIG = {
     'Por ser mi lugar seguro, aunque sea por chat.'
   ],
   graciasFinal: 'Mira la forma que tienen juntas. Siempre fuiste tú.',
-  deseo: 'Seis estrellas fugaces, una por cada año. El deseo no me lo cuentes, solo guárdalo.'
+  deseo: 'Cinco estrellas fugaces, una por cada año. El deseo no me lo cuentes, solo guárdalo.'
 }
 
 const $ = id => document.getElementById(id)
@@ -293,6 +293,7 @@ function ponerEdad(i) {
   astros.forEach((a, k) => {
     a.classList.toggle('si', k <= i)
     a.classList.toggle('ahora', k === i)
+    a.classList.toggle('sigue', k === i + 1)
   })
 }
 
@@ -336,6 +337,7 @@ fotos.forEach((f, i) => {
   f.addEventListener('click', () => {
     const vuelta = f.getAttribute('aria-pressed') !== 'true'
     f.setAttribute('aria-pressed', vuelta)
+    f.querySelector('.toca').textContent = vuelta ? 'Toca para ver la foto' : 'Toca la foto'
     nota([72, 76, 79][i] + (vuelta ? 0 : -5), 0, .14)
   })
   if (!conMouse || quieto) return
@@ -398,10 +400,11 @@ function aplicar() {
   vista.x = vista.z === 1 ? 0 : limita(vista.x, -mx, mx)
   vista.y = vista.z === 1 ? 0 : limita(vista.y, -my, my)
   grande.style.transform = `translate(${vista.x}px,${vista.y}px) scale(${vista.z})`
+  $('visor-pista').style.opacity = vista.z > 1 ? 0 : 1
   hoja.style.cursor = vista.z > 1 ? 'grab' : 'zoom-in'
 }
 function acercar(z, px, py) {
-  const cx = px - hoja.clientWidth / 2, cy = py - hoja.clientHeight / 2
+  const cx = px - hoja.clientWidth / 2, cy = py - hoja.offsetTop - hoja.clientHeight / 2
   const k = limita(z, 1, 4) / vista.z
   vista.x = cx - (cx - vista.x) * k
   vista.y = cy - (cy - vista.y) * k
@@ -481,6 +484,14 @@ figura.innerHTML = `<path class="relleno" d="${trazo(vertices, true)}"/>` +
 const lados = [...figura.querySelectorAll('.lado')]
 const prendidas = new Set()
 let turno = 0
+function guiar() {
+  const puntas = [...caja.querySelectorAll('.punta')]
+  const falta = puntas.findIndex((p, i) => !prendidas.has(i))
+  const n = 5 - prendidas.size
+  puntas.forEach((p, i) => p.classList.toggle('sigue', i === falta))
+  $('gracias-pista').classList.toggle('lista', !n)
+  $('gracias-pista').textContent = !n ? 'Las cinco están encendidas' : n === 5 ? 'Toca la estrella que brilla' : n === 1 ? 'Falta una, tócala' : `Faltan ${n}, toca la siguiente`
+}
 async function decir(texto) {
   const mio = ++turno
   mensaje.classList.add('cambia')
@@ -502,6 +513,7 @@ CONFIG.gracias.slice(0, 5).forEach((texto, i) => {
     const nueva = !prendidas.has(i)
     prendidas.add(i)
     b.classList.add('si')
+    guiar()
     nota([72, 76, 79, 83, 86][i], 0, .2, 2.6)
     lados.forEach((l, k) => l.classList.toggle('si', prendidas.has(k) && prendidas.has((k + 1) % 5)))
     decir(texto)
@@ -514,6 +526,7 @@ CONFIG.gracias.slice(0, 5).forEach((texto, i) => {
   })
   caja.append(b)
 })
+guiar()
 
 // Cierre escrito con estrellas
 new IntersectionObserver((v, o) => {
@@ -537,7 +550,7 @@ $('deseo').addEventListener('click', async () => {
     t += d
   })
   BAJO.forEach(([b, n]) => nota(n + 12, b * pulso, .1, 2.4))
-  if (!quieto) for (let i = 0; i < 6; i++) setTimeout(() => lanzarFugaz(W * (.55 + Math.random() * .6), H * (Math.random() * .35 - .05)), i * 620)
+  if (!quieto) for (let i = 0; i < 5; i++) setTimeout(() => lanzarFugaz(W * (.55 + Math.random() * .6), H * (Math.random() * .35 - .05)), i * 620)
   await espera(1600)
   $('deseo-nota').textContent = CONFIG.deseo
   $('deseo-nota').classList.add('si')

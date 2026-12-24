@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="assets/icono.png">
   <link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/letra-estrellita.svg" as="image">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>document.documentElement.className = 'js cerrado'</script>
 </head>
 <body>
@@ -56,12 +56,15 @@
 
     <!-- De los 16 a los 22 -->
     <section class="intro">
-      <p class="prende" id="prende">Nos conocimos a los 16. Hoy tenemos 22. En medio caben más de dos mil días, chats que nunca sabíamos cómo terminar, llamadas a cualquier hora y una sola constante. Tú, siempre ahí.</p>
+      <p class="prende" id="prende">Nos conocimos a los 16. Hoy tenemos 22. En medio caben más de mil ochocientos días, chats que nunca sabíamos cómo terminar, llamadas a cualquier hora y una sola constante. Tú, siempre ahí.</p>
     </section>
 
     <section class="anios" id="anios" aria-labelledby="t-anios">
       <div class="anios-fijo">
-        <h2 id="t-anios">De los 16 a los 22</h2>
+        <header>
+          <h2 id="t-anios">De los 16 a los 22</h2>
+          <p class="toca">Sigue bajando o toca una estrella</p>
+        </header>
         <div class="osa" id="osa">
           <svg viewBox="0 0 100 64" aria-hidden="true">
             <path class="osa-guia" d="M6 50 24 25 38 29 53 35 57 58 87 60 91 25 53 35"/>
@@ -71,8 +74,8 @@
         <div class="edad" id="edad" aria-hidden="true">16</div>
         <ol class="momentos" id="momentos">
           <li><span class="oculto">A los 16. </span>Nos conocimos. Ninguno de los dos se imaginaba todo lo que iba a caber después.</li>
-          <li><span class="oculto">A los 17. </span>Los chats se hicieron largos. De esos donde ya te despediste tres veces y sigues escribiendo.</li>
-          <li><span class="oculto">A los 18. </span>Te escribí una carta a mano. Guárdate la curiosidad, ya casi llegas a ella.</li>
+          <li><span class="oculto">A los 17. </span>Te escribí una carta a mano. Guárdate la curiosidad, ya casi llegas a ella.</li>
+          <li><span class="oculto">A los 18. </span>Los chats se hicieron largos. De esos donde ya te despediste tres veces y sigues escribiendo.</li>
           <li><span class="oculto">A los 19. </span>Aprendí que una llamada contigo acomoda el día, aunque no resolvamos nada.</li>
           <li><span class="oculto">A los 20. </span>Cambiaron las etapas, las rutinas y los planes. Tú seguiste contestando.</li>
           <li><span class="oculto">A los 21. </span>Te conté lo bueno, lo malo y lo que ni yo entendía. Nunca me hiciste sentir que era demasiado.</li>
@@ -85,7 +88,7 @@
     <section class="galeria" aria-labelledby="t-galeria">
       <header>
         <h2 id="t-galeria">Tres fotos tuyas</h2>
-        <p>Tócalas. Les escribí algo atrás.</p>
+        <p>Les escribí algo atrás. Toca cada una para voltearla.</p>
       </header>
       <div class="fotos">
         <button class="foto foto-polaroid" type="button" aria-pressed="false" data-vel="-.05">
@@ -93,18 +96,21 @@
             <span class="cara frente"><span class="marco"><img data-foto="foto1" alt="Ella mirando a la cámara desde arriba, con el pelo suelto y un techo de madera detrás"></span></span>
             <span class="cara dorso"><span>Esa mirada tranquila es la misma calma que me da hablar contigo.</span></span>
           </span>
+          <span class="toca">Toca la foto</span>
         </button>
         <button class="foto foto-collar" type="button" aria-pressed="false" data-vel=".04">
           <span class="hoja">
-            <span class="cara frente"><span class="marco"><img data-foto="foto2" alt="Ella de cerca, con un collar que lleva una estrellita dorada"></span></span>
+            <span class="cara frente"><span class="marco"><img data-foto="foto2" alt="Primer plano de ella con un collar que lleva una estrellita dorada"></span></span>
             <span class="cara dorso"><span>Llevas una estrella en el collar. Qué detalle, como si hiciera falta avisar quién ilumina el lugar.</span></span>
           </span>
+          <span class="toca">Toca la foto</span>
         </button>
         <button class="foto foto-espejo" type="button" aria-pressed="false" data-vel="-.03">
           <span class="hoja">
             <span class="cara frente"><span class="marco"><img data-foto="foto3" alt="Ella frente al espejo con un suéter café, dentro de un marco ovalado"></span></span>
-            <span class="cara dorso"><span>En esta foto hay un planeta, una mariposa y una cámara. Yo solo te vi a ti. Qué suerte tenerte cerca.</span></span>
+            <span class="cara dorso"><span>En esta foto hay un planeta, una mariposa y una cámara. Yo solo te vi a ti. Qué suerte coincidir contigo.</span></span>
           </span>
+          <span class="toca">Toca la foto</span>
         </button>
       </div>
     </section>
@@ -124,19 +130,19 @@
         </button>
       </div>
       <div class="lectura" id="lectura" aria-live="polite">
-        <p class="pista">Rompe el sello</p>
+        <p class="pista toca">Toca el sello dorado para abrirlo</p>
         <p class="linea">Te envié esto en 2022...</p>
         <p class="linea">y por si alguna vez lo dudaste,</p>
         <p class="linea">todavía la conservo.</p>
         <p class="linea chica">Cada palabra sigue siendo igual de real. Y si la letra del principio te pareció conocida, es porque salió de aquí.</p>
-        <button class="boton linea" id="ampliar" type="button">Leer la carta en grande</button>
+        <button class="boton linea" id="ampliar" type="button">Toca aquí para leerla en grande</button>
       </div>
     </section>
 
     <!-- Lo que agradezco -->
     <section class="gracias" id="gracias" aria-labelledby="t-gracias">
       <h2 id="t-gracias">Lo que siempre voy a agradecerte</h2>
-      <p class="gracias-pista">Hay cinco estrellas. Enciéndelas todas.</p>
+      <p class="gracias-pista toca" id="gracias-pista" aria-live="polite">Toca la estrella que brilla</p>
       <div class="constelacion" id="constelacion">
         <svg viewBox="0 0 100 100" aria-hidden="true" id="figura"></svg>
       </div>
@@ -147,10 +153,10 @@
     <section class="cierre" id="cierre">
       <p class="cierre-texto">Ya no tenemos 16 y muchas cosas cambiaron. La última línea de esa carta, no.</p>
       <h2><img id="letra-contigo" class="letra" src="assets/letra-contigo.svg" width="1389" height="888" alt="Contigo hasta el fin del mundo"></h2>
-      <p class="cierre-texto">Gracias por estos seis años. Por lo que venga, aquí me tienes.</p>
+      <p class="cierre-texto">Gracias por estos cinco años. Por lo que venga, aquí me tienes.</p>
       <div class="deseo">
         <p>Feliz cumpleaños, mi estrellita.</p>
-        <button class="boton" id="deseo" type="button">Pedir un deseo</button>
+        <button class="boton" id="deseo" type="button">Toca aquí y pide un deseo</button>
         <p class="deseo-nota" id="deseo-nota" aria-live="polite"></p>
       </div>
       <img class="firma" src="assets/letra-firma.svg" width="646" height="284" alt="Att. Said">
@@ -159,10 +165,11 @@
 
   <dialog id="visor" class="visor" aria-label="Carta de 2022">
     <div class="visor-lienzo" id="lienzo"><img data-foto="carta" alt="Carta de 2022 en grande" draggable="false"></div>
+    <p class="visor-pista" id="visor-pista">Toca la carta para acercarla</p>
     <button class="visor-cerrar" id="cerrar" type="button">Cerrar</button>
   </dialog>
 
   <script src="letras.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
