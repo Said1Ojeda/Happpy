@@ -1,4 +1,4 @@
-# Para mi estrellita
+# Para mi Estrellita
 
 Una página hecha a mano para una sola persona.
 
